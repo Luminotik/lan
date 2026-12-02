@@ -1,4 +1,4 @@
-FROM node:24-alpine AS client-builder
+FROM node:25-alpine AS client-builder
 
 WORKDIR /app
 COPY client/package*.json ./client/
@@ -7,7 +7,7 @@ COPY client ./client
 RUN cd client && npm run build
 
 
-FROM node:24-alpine
+FROM node:25-alpine
 
 ENV NODE_ENV=production
 
